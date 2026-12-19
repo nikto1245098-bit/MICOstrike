@@ -1,0 +1,19 @@
+; Engine configuration file.
+config_version=4
+
+[application]
+
+config/name="MICO STRIKE"
+run/main_scene="res://Spatial.tscn"
+
+[display]
+
+window/size/width=1280
+window/size/height=720
+window/handheld/orientation="landscape"
+window/stretch/mode="2d"
+window/stretch/aspect="expand"
+
+[input_devices]
+
+pointing/emulate_touch_from_mouse=true
