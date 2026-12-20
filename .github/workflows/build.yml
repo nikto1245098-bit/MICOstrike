@@ -6,18 +6,15 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:3.6
     steps:
       - uses: actions/checkout@v4
-      - uses: chickensoft-games/setup-godot@v1
-        with:
-          version: 3.6.0
-          use-dotnet: false
-      - name: Setup Android Keystore & Export APK
+      - name: Export Android APK
         run: |
-          keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999 -deststoretype pkcs12
-          mkdir -p ~/.config/godot
-          printf '[gd_resource type="EditorSettings" format=2]\n\n[resource]\nexport/android/android_sdk_path = "%s"\nexport/android/debug_keystore = "%s/debug.keystore"\nexport/android/debug_keystore_user = "androiddebugkey"\nexport/android/debug_keystore_pass = "android"\n' "$ANDROID_HOME" "$PWD" > ~/.config/godot/editor_settings-3.tres
-          godot --no-window --export-debug "Android" MICO_STRIKE.apk
+          mkdir -p ~/.local/share/godot/templates
+          cp -r /root/.local/share/godot/templates/* ~/.local/share/godot/templates/ || true
+          godot -v --no-window --export-debug "Android" MICO_STRIKE.apk
       - uses: actions/upload-artifact@v4
         with:
           name: MICO_STRIKE_APK
